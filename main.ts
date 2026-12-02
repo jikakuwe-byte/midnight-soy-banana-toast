@@ -29,17 +29,26 @@
 // golden banana coins are the most vivid thing to imagine eating, and a
 // first-time cook cannot get it wrong — one pan, four ingredients, three
 // minutes, no technique beyond watching the honey caramelise.
+// Revision: the recipe text is now held as structured title / ingredients
+// / steps data and printed by one join, so a future tweak (a pinch of
+// flaky salt on top, a thicker slice) touches one line instead of a
+// pasted block — the printed recipe is byte-identical to the first
+// version, verified by running the program before committing.
 // Running the program prints the recipe, and nothing else.
 
-const recipe = `MIDNIGHT SOY-GLAZED BANANA TOAST
-One thick slice of white bread
-Butter — 1 tablespoon
-Banana — 1 small, sliced into coins
-Soy sauce — 1 teaspoon
-Honey — 1 teaspoon
-1. Melt the butter in a pan over medium heat until it foams.
-2. Lay the banana coins in a single layer and fry 1 minute a side, until golden at the edges.
-3. Splash in the soy sauce and honey; swirl 30 seconds until the bananas wear a sticky amber glaze.
-4. Pile the glazed bananas onto the toast, spoon over every drop of the pan sauce, and eat at once, while the glaze is still warm and dripping.`;
+const title = "MIDNIGHT SOY-GLAZED BANANA TOAST";
+const ingredients = [
+  "One thick slice of white bread",
+  "Butter — 1 tablespoon",
+  "Banana — 1 small, sliced into coins",
+  "Soy sauce — 1 teaspoon",
+  "Honey — 1 teaspoon",
+];
+const steps = [
+  "1. Melt the butter in a pan over medium heat until it foams.",
+  "2. Lay the banana coins in a single layer and fry 1 minute a side, until golden at the edges.",
+  "3. Splash in the soy sauce and honey; swirl 30 seconds until the bananas wear a sticky amber glaze.",
+  "4. Pile the glazed bananas onto the toast, spoon over every drop of the pan sauce, and eat at once, while the glaze is still warm and dripping.",
+];
 
-console.log(recipe);
+console.log([title, ...ingredients, ...steps].join("\n"));
